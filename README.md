@@ -33,7 +33,13 @@ docker run -d --name dev_postgres -e POSTGRES_PASSWORD=postgres -e TZ=UTC -p 543
 # 1) Crear (o RESETEAR desde cero) la base pagaya: genera los CSV si faltan, crea tablas y carga (~1 min)
 .\setup\cargar_pagaya.ps1                                   # contenedor por defecto: dev_postgres
 .\setup\cargar_pagaya.ps1 -Contenedor otro_pg -Superusuario postgres
+
+# macOS / Linux / Git Bash
+./setup/cargar_pagaya.sh                  # mismos parámetros: [contenedor] [superusuario]
 ```
+
+> 🤖 El contexto del proyecto para Claude Code (estado, convenciones y siguientes pasos) está en
+> [`CLAUDE.md`](CLAUDE.md).
 
 Los datos son determinísticos (semilla fija): `python setup/generar_datos.py` siempre produce los mismos CSV.
 
