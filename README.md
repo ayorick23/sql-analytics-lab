@@ -86,7 +86,7 @@ docker exec -it dev_postgres psql -U analista -d pagaya  # consola psql
 |---|---|---|---|
 | 1 | Introducción | Lectura guiada del modelo de PagaYa | ⬜ |
 | 2 | Instalación | Docker + Postgres + DBeaver (este README) | ✅ |
-| 3 | Consultas básicas | SELECT, WHERE, NULL, agregaciones, GROUP BY/HAVING, `FILTER`, `ROLLUP`/`CUBE`, pivot condicional | ⬜ |
+| 3 | [Consultas básicas](dia03_consultas_basicas/) | SELECT, WHERE, NULL, agregaciones, GROUP BY/HAVING, `FILTER`, `ROLLUP`/`CUBE`, pivot condicional | 🟡 |
 | 4 | JOINs | INNER/LEFT/RIGHT/FULL/CROSS, self join, semi/anti join (`EXISTS`), `LATERAL`, joins por rango, fan-out, set ops | ⬜ |
 | 5 | Intermedias | Subconsultas, `CASE`, casteos, fechas y zonas horarias, `generate_series`, texto y regex, JSON, `DISTINCT ON` | ⬜ |
 | 6 | Avanzadas ⭐ | CTEs (incl. recursivos), todas las window functions, frames, gaps & islands, sesionización, cohortes, funnels, dedup | ⬜ |
