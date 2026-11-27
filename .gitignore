@@ -1,0 +1,26 @@
+# Datos generados (se recrean con: python setup/generar_datos.py)
+data/csv/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Secretos y configuración local
+.env
+profiles.yml
+.claude/settings.local.json
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
