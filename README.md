@@ -23,18 +23,19 @@ de negocio reales en lugar de bases de películas.
 
 ## 🚀 Puesta en marcha
 
-Requisitos: Docker Desktop corriendo y Python 3.10+.
+Requisitos: Docker Desktop, Python 3.10+ y un contenedor de **PostgreSQL 17** corriendo.
+PagaYa vive como **una base más** dentro de ese servidor; no necesita un contenedor propio.
 
 ```powershell
-# 1) Generar los datos (CSV en data/csv/, ~20 s). Son determinísticos: semilla fija.
-python setup/generar_datos.py
+# 0) Solo si aún no tienes un Postgres en Docker:
+docker run -d --name dev_postgres -e POSTGRES_PASSWORD=postgres -e TZ=UTC -p 5432:5432 -v dev_postgres_data:/var/lib/postgresql/data postgres:17
 
-# 2) Levantar Postgres. La PRIMERA vez crea las tablas y carga los datos (~1 min).
-docker compose -f setup/docker-compose.yml up -d
-
-# 3) Ver el progreso de la carga (Ctrl+C para salir)
-docker logs -f pagaya_postgres
+# 1) Crear (o RESETEAR desde cero) la base pagaya: genera los CSV si faltan, crea tablas y carga (~1 min)
+.\setup\cargar_pagaya.ps1                                   # contenedor por defecto: dev_postgres
+.\setup\cargar_pagaya.ps1 -Contenedor otro_pg -Superusuario postgres
 ```
+
+Los datos son determinísticos (semilla fija): `python setup/generar_datos.py` siempre produce los mismos CSV.
 
 **Conexión (DBeaver o cualquier cliente):**
 
@@ -48,13 +49,11 @@ docker logs -f pagaya_postgres
 **Comandos útiles:**
 
 ```powershell
-docker compose -f setup/docker-compose.yml stop        # apagar (conserva los datos)
-docker compose -f setup/docker-compose.yml start       # volver a encender
-docker compose -f setup/docker-compose.yml down -v     # BORRAR todo (para recargar desde cero)
-docker exec -it pagaya_postgres psql -U analista -d pagaya   # consola psql
+.\setup\cargar_pagaya.ps1                                # resetear pagaya (las demás bases no se tocan)
+docker exec -it dev_postgres psql -U analista -d pagaya  # consola psql
 ```
 
-> Si rompes algo en los días de DDL/DML, basta con `down -v` + `up -d` para volver al estado original.
+> Si rompes algo en los días de DDL/DML, basta con volver a ejecutar `cargar_pagaya.ps1`.
 
 ---
 
@@ -105,7 +104,7 @@ docker exec -it pagaya_postgres psql -U analista -d pagaya   # consola psql
 ```
 practica-sql/
 ├── README.md
-├── setup/                   # generador de datos, docker-compose y SQL de carga
+├── setup/                   # generador de datos, script de carga y SQL de creación
 ├── data/csv/                # CSVs generados (ignorados por git)
 ├── docs/                    # diccionario de datos y diagrama ER
 ├── utils/                   # comparar_resultados.sql y otras utilidades

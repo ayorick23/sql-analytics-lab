@@ -41,7 +41,10 @@ COPY finanzas.presupuesto              FROM '/datos/finanzas.presupuesto.csv'   
 COPY raw.crm_contactos_export          FROM '/datos/raw.crm_contactos_export.csv'          WITH (FORMAT csv, HEADER true);
 COPY raw.eventos_pagos_api             FROM '/datos/raw.eventos_pagos_api.csv'             WITH (FORMAT csv, HEADER true);
 
+-- Estadísticas para el optimizador (se omiten los catálogos del sistema si no eres superusuario)
+SET client_min_messages = error;
 ANALYZE;
+RESET client_min_messages;
 
 -- La "fecha de hoy" de los datos. Úsala en lugar de CURRENT_DATE para que
 -- tus resultados coincidan con las soluciones.
